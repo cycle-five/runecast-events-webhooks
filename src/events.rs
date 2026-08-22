@@ -35,7 +35,7 @@ pub enum DiscordEvent {
     ApplicationAuthorized(ApplicationEventData),
     #[serde(rename = "APPLICATION_DEAUTHORIZED")]
     ApplicationDeauthorized(ApplicationEventData),
-    
+
     // Entitlement events (the inner event; see DiscordWebhookPayload for the full
     // POST body Discord actually sends, which wraps this under `event.data`).
     #[serde(rename = "ENTITLEMENT_CREATE")]
@@ -44,11 +44,11 @@ pub enum DiscordEvent {
     EntitlementUpdate(EntitlementEventData),
     #[serde(rename = "ENTITLEMENT_DELETE")]
     EntitlementDelete(EntitlementEventData),
-    
+
     // Quest events
     #[serde(rename = "QUEST_USER_ENROLLMENT")]
     QuestUserEnrollment(QuestEventData),
-    
+
     // Game Direct Message events
     #[serde(rename = "GAME_DIRECT_MESSAGE_CREATE")]
     GameDirectMessageCreate(GameMessageEventData),
@@ -56,7 +56,7 @@ pub enum DiscordEvent {
     GameDirectMessageUpdate(GameMessageEventData),
     #[serde(rename = "GAME_DIRECT_MESSAGE_DELETE")]
     GameDirectMessageDelete(GameMessageEventData),
-    
+
     // Lobby Message events
     #[serde(rename = "LOBBY_MESSAGE_CREATE")]
     LobbyMessageCreate(LobbyMessageEventData),
@@ -317,7 +317,10 @@ mod tests {
         match &body.event {
             DiscordEvent::EntitlementCreate(ent) => {
                 assert_eq!(ent.id, "1100000000000000001");
-                assert_eq!(ent.entitlement_type, 1, "inner data.type=1 → entitlement_type");
+                assert_eq!(
+                    ent.entitlement_type, 1,
+                    "inner data.type=1 → entitlement_type"
+                );
                 assert_eq!(ent.user_id, "3300000000000000003");
                 assert!(!ent.deleted);
                 assert!(ent.starts_at.is_none());
@@ -475,10 +478,10 @@ mod tests {
             starts_at: None,
             ends_at: None,
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("ENTITLEMENT_CREATE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -491,10 +494,10 @@ mod tests {
             user_id: "user_456".to_string(),
             enrolled_at,
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("QUEST_USER_ENROLLMENT"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -507,10 +510,10 @@ mod tests {
             author_id: "user_789".to_string(),
             content: "Hello, world!".to_string(),
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("GAME_DIRECT_MESSAGE_CREATE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -523,10 +526,10 @@ mod tests {
             author_id: "user_789".to_string(),
             content: "Updated message".to_string(),
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("LOBBY_MESSAGE_UPDATE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -575,7 +578,10 @@ mod tests {
         match &event_body.event {
             DiscordEvent::ApplicationDeauthorized(app) => {
                 assert_eq!(app.user.id, "3300000000000000003");
-                assert!(app.scopes.is_empty(), "scopes must default to empty when absent");
+                assert!(
+                    app.scopes.is_empty(),
+                    "scopes must default to empty when absent"
+                );
             }
             other => panic!("expected ApplicationDeauthorized, got {:?}", other),
         }
@@ -615,10 +621,10 @@ mod tests {
             starts_at: None,
             ends_at: Some("2025-01-01T00:00:00Z".parse::<DateTime<Utc>>().unwrap()),
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("ENTITLEMENT_UPDATE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -636,10 +642,10 @@ mod tests {
             starts_at: None,
             ends_at: None,
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("ENTITLEMENT_DELETE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -652,10 +658,10 @@ mod tests {
             author_id: "user_update_789".to_string(),
             content: "Updated game message".to_string(),
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("GAME_DIRECT_MESSAGE_UPDATE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -668,10 +674,10 @@ mod tests {
             author_id: "user_delete_789".to_string(),
             content: "Deleted game message".to_string(),
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("GAME_DIRECT_MESSAGE_DELETE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -684,10 +690,10 @@ mod tests {
             author_id: "user_create_789".to_string(),
             content: "Created lobby message".to_string(),
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("LOBBY_MESSAGE_CREATE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -700,10 +706,10 @@ mod tests {
             author_id: "user_delete_789".to_string(),
             content: "Deleted lobby message".to_string(),
         });
-        
+
         let json = serde_json::to_string(&event).unwrap();
         assert!(json.contains("LOBBY_MESSAGE_DELETE"));
-        
+
         let deserialized: DiscordEvent = serde_json::from_str(&json).unwrap();
         assert_eq!(event, deserialized);
     }
@@ -773,10 +779,7 @@ mod tests {
         ));
         // The naive value is interpreted as UTC.
         assert_eq!(
-            event_body
-                .timestamp
-                .format("%Y-%m-%dT%H:%M:%S")
-                .to_string(),
+            event_body.timestamp.format("%Y-%m-%dT%H:%M:%S").to_string(),
             "2026-06-14T21:11:45"
         );
     }
