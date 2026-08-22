@@ -34,7 +34,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let payload: DiscordWebhookPayload = serde_json::from_str(entitlement_body)?;
     match payload.event.as_ref().map(|b| &b.event) {
         Some(DiscordEvent::EntitlementCreate(ent)) => {
-            println!("New entitlement: id={} sku={} user={}", ent.id, ent.sku_id, ent.user_id);
+            println!(
+                "New entitlement: id={} sku={} user={}",
+                ent.id, ent.sku_id, ent.user_id
+            );
         }
         None => println!("PING"),
         _ => println!("Other event"),
@@ -63,8 +66,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }"#;
     let payload: DiscordWebhookPayload = serde_json::from_str(auth_body)?;
     let app_id = &payload.application_id;
-    if let Some(DiscordEvent::ApplicationAuthorized(app)) =
-        payload.event.as_ref().map(|b| &b.event)
+    if let Some(DiscordEvent::ApplicationAuthorized(app)) = payload.event.as_ref().map(|b| &b.event)
     {
         println!(
             "App {} authorized by user {} (scopes: {})",
@@ -88,7 +90,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         starts_at: None,
         ends_at: None,
     });
-    println!("\nEntitlement JSON:\n{}", serde_json::to_string_pretty(&event)?);
+    println!(
+        "\nEntitlement JSON:\n{}",
+        serde_json::to_string_pretty(&event)?
+    );
 
     // Example 5: Other event types.
     let _app_event = DiscordEvent::ApplicationAuthorized(ApplicationEventData {
